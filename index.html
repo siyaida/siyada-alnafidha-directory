@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIYADA × Al Nafidha — AI Product & Service Directory</title>
+  <meta name="description" content="133+ AI Solutions across 16 categories. The complete AI product catalog for enterprise and government clients in Saudi Arabia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-brand">
+      <span class="nav-brand-siyada">SIYADA</span>
+      <span class="nav-brand-x">×</span>
+      <span class="nav-brand-nafidha">AL NAFIDHA</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <button class="nav-link active" data-section="hero">Home</button>
+      <button class="nav-link" data-section="tech-landscape">Technology</button>
+      <button class="nav-link" data-section="catalog">Catalog</button>
+      <button class="nav-link" data-section="partnership">Partnership</button>
+      <button class="nav-link" data-section="success-stories">Success Stories</button>
+      <button class="nav-link" data-section="governance">Governance</button>
+      <button class="nav-link" data-section="next-steps">Next Steps</button>
+    </div>
+    <div class="nav-badge">133+ AI Solutions</div>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Menu">&#9776;</button>
+  </nav>
+
+  <!-- Section 1: Hero -->
+  <section class="hero" id="hero">
+    <canvas id="heroCanvas" class="hero-canvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-eyebrow reveal">AI PRODUCT &amp; SERVICE DIRECTORY</div>
+      <h1 class="hero-title reveal">
+        The Complete AI<br>
+        <span class="shimmer-text">Solution Catalog</span>
+      </h1>
+      <p class="hero-subtitle reveal">
+        133+ deployable AI solutions across 16 categories — from RAG-based knowledge assistants to multi-agent systems, computer vision, and agentic process automation. Built for enterprise and government clients in Saudi Arabia.
+      </p>
+      <div class="hero-stats reveal" id="heroStats"></div>
+      <button class="hero-cta reveal" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
+        Explore Catalog →
+      </button>
+    </div>
+  </section>
+
+  <!-- Section 2: Tech Landscape -->
+  <section class="section section-alt" id="tech-landscape">
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">TECHNOLOGY LANDSCAPE</div>
+      <h2 class="section-title reveal">The Technology Stack</h2>
+      <p class="section-subtitle reveal">50+ frameworks, models, and tools powering the next generation of AI solutions.</p>
+      <div class="tech-tabs reveal" id="techTabs"></div>
+      <div class="tech-grid" id="techGrid"></div>
+    </div>
+  </section>
+
+  <!-- Section 3: Product Catalog -->
+  <section class="section" id="catalog">
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">PRODUCT &amp; SERVICE CATALOG</div>
+      <h2 class="section-title reveal">133 Solutions. 16 Categories.</h2>
+      <p class="section-subtitle reveal">Featured products include detailed n8n-vs-real comparisons. Use cases include dual Microsoft and open-source technology stacks.</p>
+      <div class="catalog-layout">
+        <aside class="filter-sidebar" id="filterSidebar">
+          <div class="filter-section">
+            <div class="filter-label">Search</div>
+            <div class="filter-input-wrap">
+              <span class="filter-input-icon">&#128269;</span>
+              <input type="text" class="filter-input" id="searchInput" placeholder="Search solutions...">
+            </div>
+          </div>
+          <div class="filter-section">
+            <div class="filter-label">Category</div>
+            <div class="filter-pills" id="categoryFilter"></div>
+          </div>
+          <div class="filter-section">
+            <div class="filter-label">Industry</div>
+            <div class="filter-pills" id="industryFilter" style="max-height:200px;overflow-y:auto"></div>
+          </div>
+          <div class="filter-section">
+            <div class="filter-label">Key Technology</div>
+            <div class="filter-pills" id="techFilter" style="max-height:200px;overflow-y:auto"></div>
+          </div>
+          <div class="filter-section">
+            <div class="filter-label">Complexity</div>
+            <div class="filter-radio-group" id="complexityFilter"></div>
+          </div>
+          <div class="filter-section">
+            <div class="filter-label">Stack Type</div>
+            <div class="filter-radio-group" id="stackFilter"></div>
+          </div>
+          <div class="filter-section">
+            <div class="filter-label">Sort By</div>
+            <select class="filter-select filter-input" id="sortFilter">
+              <option value="featured">Featured First</option>
+              <option value="name">Name A-Z</option>
+              <option value="complexity">Complexity</option>
+            </select>
+          </div>
+          <button class="clear-filters-btn" id="clearFilters">&#10005; Clear All Filters</button>
+        </aside>
+        <div class="catalog-main">
+          <div class="results-bar">
+            <div class="results-count" id="resultsCount">Showing <span>133</span> solutions</div>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+          <button class="show-more-btn" id="showMoreBtn" style="display:none">Show More</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Partnership Model -->
+  <section class="section section-alt" id="partnership">
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">ENGAGEMENT MODEL</div>
+      <h2 class="section-title reveal">Four Ways to Partner</h2>
+      <p class="section-subtitle reveal">Start with white-label. Evolve to co-ownership as trust grows.</p>
+      <div class="tiers-grid reveal" id="tiersGrid"></div>
+      <div class="tier-detail" id="tierDetail"></div>
+      <div class="deal-flow reveal" id="dealFlow">
+        <div style="font-size:10px;letter-spacing:2px;color:var(--text-muted);font-weight:700;margin-bottom:16px;text-align:center;text-transform:uppercase">DEAL FLOW</div>
+        <div class="deal-flow-steps" id="dealFlowSteps"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Success Stories -->
+  <section class="section" id="success-stories">
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">PROOF POINTS</div>
+      <h2 class="section-title reveal">Azure AI Success Stories</h2>
+      <p class="section-subtitle reveal">Real-world deployments demonstrating the impact of the Microsoft AI stack.</p>
+      <div class="stories-wrapper reveal">
+        <button class="scroll-arrow left" id="storiesLeft">&#8249;</button>
+        <div class="stories-carousel" id="storiesCarousel"></div>
+        <button class="scroll-arrow right" id="storiesRight">&#8250;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: Governance -->
+  <section class="section section-alt" id="governance">
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">PARTNERSHIP GOVERNANCE</div>
+      <h2 class="section-title reveal">Operating Framework</h2>
+      <div class="governance-grid" id="governanceGrid"></div>
+    </div>
+  </section>
+
+  <!-- Section 7: Next Steps -->
+  <section class="section" id="next-steps">
+    <div class="section-inner">
+      <div class="section-eyebrow reveal">ACTIVATION</div>
+      <h2 class="section-title reveal">From Handshake to Revenue</h2>
+      <div class="next-layout">
+        <div id="roadmapTimeline"></div>
+        <div>
+          <div class="snapshot-card" id="partnershipSnapshot"></div>
+          <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;margin-top:14px">
+            <div class="footer-brand">SIYADA TECH</div>
+            <div class="footer-location">Riyadh, Saudi Arabia</div>
+            <div class="footer-conf">Confidential &middot; February 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-brand">SIYADA TECH × AL NAFIDHA</div>
+    <div class="footer-location">Riyadh, Saudi Arabia</div>
+    <div class="footer-conf">Confidential &middot; February 2026</div>
+  </footer>
+
+  <!-- Mobile Filter Drawer -->
+  <button class="mobile-filter-toggle" id="mobileFilterToggle">&#9881;</button>
+  <div class="filter-overlay" id="filterOverlay"></div>
+  <div class="filter-drawer" id="filterDrawer">
+    <button class="drawer-close" id="drawerClose">&#10005;</button>
+    <div id="mobileFilterContent"></div>
+  </div>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop">&#8593;</button>
+
+  <!-- Scripts -->
+  <script type="module" src="scene.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
